@@ -10,10 +10,7 @@ spec:
   generators:
     - list:
         elements:
-        - name: gallery-dl-server
         - name: kiwix
-        - name: metube
-        #- name: pinchflat
   template:
     metadata:
       name: '{{ "{{" }} .name {{ "}}" }}'
