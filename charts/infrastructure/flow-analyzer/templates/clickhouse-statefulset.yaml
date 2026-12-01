@@ -33,6 +33,37 @@ data:
       </users>
     </clickhouse>
 ---
+# Which of its own logs ClickHouse keeps in the system database.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-clickhouse-logs
+data:
+  system-logs.xml: |
+    <clickhouse>
+      <!-- Off: these grow by gigabytes and, with no TTL, filled the volume. -->
+      <text_log remove="1"/>
+      <trace_log remove="1"/>
+      <processors_profile_log remove="1"/>
+      <part_log remove="1"/>
+      <metric_log remove="1"/>
+      <asynchronous_metric_log remove="1"/>
+      <query_metric_log remove="1"/>
+      <!-- Kept for a week; asynchronous_insert_log has its own three days. -->
+      <query_log>
+        <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
+      </query_log>
+      <error_log>
+        <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
+      </error_log>
+      <query_views_log>
+        <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
+      </query_views_log>
+      <background_schedule_pool_log>
+        <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
+      </background_schedule_pool_log>
+    </clickhouse>
+---
 apiVersion: v1
 kind: Service
 metadata:
@@ -134,6 +165,10 @@ spec:
               mountPath: /etc/clickhouse-server/users.d/flow-analyzer.xml
               subPath: flow-analyzer.xml
               readOnly: true
+            - name: system-logs
+              mountPath: /etc/clickhouse-server/config.d/system-logs.xml
+              subPath: system-logs.xml
+              readOnly: true
           resources:
             {{- toYaml .Values.pods.clickhouse.resources | nindent 12 }}
       volumes:
@@ -142,6 +177,9 @@ spec:
         - name: users
           configMap:
             name: {{ .Release.Name }}-clickhouse-users
+        - name: system-logs
+          configMap:
+            name: {{ .Release.Name }}-clickhouse-logs
   volumeClaimTemplates:
     - metadata:
         name: data
