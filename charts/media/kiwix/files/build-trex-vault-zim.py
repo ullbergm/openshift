@@ -50,7 +50,13 @@ VAULT = f"{SITE}/field-manual-vault"
 ZIM_NAME = "trex-arms-field-manual-vault_en_all"
 # Bump to force a rebuild when the generated pages change.
 BUILD_VERSION = 1
-DEFAULT_COLLECTIONS = ["current", "recent-archive", "lessons-learned", "historic"]
+# The listing is crawled one category at a time: categories ("?cat=") split
+# the catalogue without overlap. The landing page links every category; this
+# list is the fallback when it cannot be read.
+DEFAULT_CATEGORIES = [
+    "Doctrine & Field Manuals", "Technical & Equipment Manuals", "Histories & Studies",
+    "Standards, Tests & Policy", "Training & Courses", "Declassified & Intelligence",
+]
 RESERVED_SLUGS = {"faq", "citations"}
 
 LABELS = {
@@ -338,19 +344,23 @@ def embedded(page, key):
 def crawl_listings(http, limit):
     """Return {slug: listing record or None} for every edition of every manual."""
     landing = http.text(VAULT)
-    collections = list(dict.fromkeys(re.findall(r'\?coll=([a-z0-9-]+)"', landing)))
-    collections = collections or DEFAULT_COLLECTIONS
+    categories = list(dict.fromkeys(
+        urllib.parse.unquote_plus(html.unescape(c))
+        for c in re.findall(r'\?cat=([^"&]+)"', landing)
+    ))
+    categories = categories or DEFAULT_CATEGORIES
     found, expected = {}, 0
-    for coll in collections:
+    for cat in categories:
         page = 1
         while True:
-            data = embedded(http.text(f"{VAULT}?coll={coll}&page={page}"), "list")
+            query = urllib.parse.urlencode({"cat": cat, "page": page})
+            data = embedded(http.text(f"{VAULT}?{query}"), "list")
             if data is None:
-                raise SystemExit(f"❌ no listing data for collection {coll} page {page}")
+                raise SystemExit(f"❌ no listing data for category {cat!r} page {page}")
             results = data.get("results") or []
             if page == 1:
                 expected += data.get("searched") or data.get("total") or 0
-                log(f"  {coll}: {data.get('total')} publications, {data.get('searched')} editions")
+                log(f"  {cat}: {data.get('total')} publications, {data.get('searched')} editions")
             for rec in results:
                 found[rec["slug"]] = rec
                 for ed in rec.get("editions") or []:

@@ -16,7 +16,7 @@ spec:
   failedJobsHistoryLimit: 3
   jobTemplate:
     spec:
-      # ZIM files can be very large (several GB each); allow up to 24 hours.
+      # Hard stop; update-zims.py stops starting downloads after runBudgetHours.
       activeDeadlineSeconds: 86400
       backoffLimit: 0
       template:
@@ -61,6 +61,10 @@ spec:
                   value: {{ .Values.zimUpdater.books | join "," | quote }}
                 - name: ZIM_SUPERSEDED
                   value: {{ $superseded | join "," | quote }}
+                - name: ZIM_RUN_BUDGET_HOURS
+                  value: {{ .Values.zimUpdater.runBudgetHours | quote }}
+                - name: ZIM_DOWNLOAD_BUDGET_HOURS
+                  value: {{ .Values.zimUpdater.downloadBudgetHours | quote }}
                 - name: KIWIX_TOOLS_VERSION
                   value: {{ .Values.zimUpdater.kiwixTools.version | quote }}
                 - name: KIWIX_TOOLS_SHA256

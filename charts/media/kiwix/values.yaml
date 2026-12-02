@@ -65,6 +65,12 @@ zimUpdater:
     repository: python
     tag: "3.15-slim"
     pullPolicy: IfNotPresent
+  # Time limits, in hours. A download that runs out of time keeps its .part
+  # file and is resumed by the next run, so one huge book on a slow mirror is
+  # fetched over several runs while the others still update. The run budget
+  # must leave room for cleanup inside the job's 24-hour deadline.
+  runBudgetHours: 20
+  downloadBudgetHours: 6
   kiwixTools:
     version: "3.8.2"
     # Optional SHA-256 checksum for the downloaded archive.
