@@ -1,5 +1,5 @@
 {{/*
-The dashboard is the "main" pod: the common Route, Service, Gatus check and
+The dashboard is the "main" pod: the common Route, Service, Spana check and
 console links all point at it. Its nginx serves the SPA and proxies /graphql
 to the web-api Service, so one hostname covers both.
 */}}

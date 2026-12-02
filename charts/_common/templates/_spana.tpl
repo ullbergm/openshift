@@ -1,9 +1,10 @@
 {{- /*
-A Spana Check for the application's Route, the counterpart of common.gatus.
+A Spana Check for the application's Route.
 Spana watches every namespace, so the Check lives beside the application and
 goes away with it. Pass the root context, or a dict to change the defaults:
   {{ include "common.spana" (dict "ctx" . "path" "/identity") }}
   {{ include "common.spana" (dict "ctx" . "name" "squawk-tar1090" "host" "squawk-tar1090") }}
+  {{ include "common.spana" (dict "ctx" . "code" 401) }}
 The check carries the application's group as a label (group: home-automation)
 so status page components can select by it.
 */}}
@@ -14,8 +15,7 @@ so status page components can select by it.
 {{- $v := $ctx.Values -}}
 {{- $name := $opts.name | default $ctx.Release.Name -}}
 {{- $host := $opts.host | default $ctx.Release.Name -}}
-{{- $code := 200 -}}
-{{- if and $v.gatus $v.gatus.responseCode }}{{ $code = $v.gatus.responseCode }}{{ end -}}
+{{- $code := $opts.code | default 200 -}}
 apiVersion: spana.ullberg.io/v1alpha1
 kind: Check
 metadata:

@@ -191,7 +191,6 @@ This document lists applications that could be considered for addition to the ho
 | **Custom Error Pages**        | ✅ Deployed | -        | Custom HTTP error pages                       |
 | **Democratic CSI**            | ✅ Deployed | -        | Container Storage Interface driver            |
 | **External Secrets Operator** | ✅ Deployed | -        | Kubernetes external secrets management        |
-| **Gatus**                     | ✅ Deployed | -        | Service health monitoring                     |
 | **Generic Device Plugin**     | ✅ Deployed | -        | Device plugin for custom hardware resources   |
 | **Goldilocks**                | ✅ Deployed | -        | VPA recommendations dashboard                 |
 | **Intel GPU Operator**        | ✅ Deployed | -        | Intel GPU device plugin and monitoring        |

@@ -27,8 +27,6 @@ spec:
           group: infrastructure
         - name: generic-device-plugin
           group: infrastructure
-        - name: gatus
-          group: infrastructure
         - name: intel-gpu-operator
           group: infrastructure
           createNamespace: false

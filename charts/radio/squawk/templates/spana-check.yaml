@@ -1,4 +1,4 @@
-# Spana watches squawk's two pages, as Gatus does (gatus-config.yaml).
+# Spana watches squawk's two pages: the app and its tar1090 map.
 {{ include "common.spana" . }}
 ---
 {{ include "common.spana" (dict "ctx" . "name" "squawk-tar1090" "host" "squawk-tar1090") }}

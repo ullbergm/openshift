@@ -32,7 +32,6 @@ The deployment model follows a two-tier architecture:
     ├── infrastructure/
     │   ├── actions-runner-controller/ # Self-hosted GitHub Actions runners
     │   ├── flow-analyzer/     # NetFlow/IPFIX collector and traffic dashboard
-    │   ├── gatus/             # Service monitoring and health checks
     │   └── goldilocks/        # VPA recommendations dashboard
     ├── media/
     │   ├── gallery-dl-server/ # Image gallery and media downloader web UI
@@ -92,7 +91,6 @@ Each application in the `/charts` directory is a complete Helm chart with:
 ### Infrastructure Applications
 
 - **Flow Analyzer**: NetFlow/IPFIX collector with ClickHouse storage and a traffic dashboard
-- **Gatus**: Service monitoring and health checks with status page
 - **Goldilocks**: VPA (Vertical Pod Autoscaler) recommendations dashboard
 
 ### Media Applications
