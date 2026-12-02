@@ -147,7 +147,7 @@ pods:
     image:
       repository: bluenviron/mediamtx
       # renovate: datasource=docker depName=bluenviron/mediamtx versioning=loose
-      tag: 1.21.4-ffmpeg@sha256:1fa0abbefb6f181bf0da075c65a75505ee43bb9996e4a4b5fd30a4ab7dea01e6
+      tag: 1.22.0-ffmpeg@sha256:5c14c9e1edb5fd2a4f6b60c94d219966e06294161d809ca4d87105d14107ad54
       pullPolicy: IfNotPresent
     securityContext:
       runAsUser: 1000
