@@ -21,7 +21,7 @@ pods:
     image:
       repository: ghcr.io/mealie-recipes/mealie
       # renovate: datasource=docker depName=ghcr.io/mealie-recipes/mealie versioning=semver
-      tag: v3.31.0
+      tag: v3.32.0
       pullPolicy: IfNotPresent
     env:
       ALLOW_SIGNUP: "false"
