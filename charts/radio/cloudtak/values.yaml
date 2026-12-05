@@ -93,7 +93,7 @@ pods:
     image:
       repository: ghcr.io/dfpc-coe/cloudtak-pmtiles
       # renovate: datasource=docker depName=ghcr.io/dfpc-coe/cloudtak-pmtiles versioning=loose
-      tag: v13.128.0@sha256:ee38a3408e82a6285da14985472ac3513a0fb95adb2af020c092e14dd1cede4f
+      tag: v14.9.0@sha256:81375a52168c171a21e40fb79a5adad290291742aeea9d67b641b8973c8f09ad
       pullPolicy: IfNotPresent
     securityContext:
       runAsUser: 1000
