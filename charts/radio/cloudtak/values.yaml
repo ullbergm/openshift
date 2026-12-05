@@ -113,7 +113,7 @@ pods:
     image:
       repository: ghcr.io/dfpc-coe/cloudtak-events
       # renovate: datasource=docker depName=ghcr.io/dfpc-coe/cloudtak-events versioning=loose
-      tag: v13.128.0@sha256:958617de6b053c42ce2780044c980e8e05d6d4f021f42c11118e939786a0c50f
+      tag: v14.9.0@sha256:e862485d7891203b7b290877c5a9ba894cc90e898ce5715881ced563ef28f095
       pullPolicy: IfNotPresent
     securityContext:
       runAsUser: 1000
