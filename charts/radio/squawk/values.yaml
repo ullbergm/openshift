@@ -13,11 +13,11 @@ application:
 images:
   operator:
     repository: ghcr.io/ullbergm/squawk
-    tag: 0.1.0-gf22cc56-1@sha256:e5fc7d204c755e764322effce8b40fd2c313a84a1b9f99ec33f7f93e805a36b4
+    tag: 0.1.0-g650633a-1@sha256:a582929ea49abbe96c7013a8ed01b8d588f2376408e1726e07e53bc9290f5a2a
   # squawk's own web map (same commit as the operator).
   spa:
     repository: ghcr.io/ullbergm/squawk-spa
-    tag: 0.1.0-gdc6e21c-1@sha256:81cf6db7eb35ec742ab0b35742bf68048061832147cc8152e224eafe3186b09e
+    tag: 0.1.0-g650633a-1@sha256:e38522a475f2ad681be842035d31935b5c1a93139daaaf1a37a8319435d9b104
   # The FAA chart tiles job (official GDAL image plus squawk-charts).
   charts:
     repository: ghcr.io/ullbergm/squawk-charts
