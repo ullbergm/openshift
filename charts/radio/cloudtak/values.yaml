@@ -133,7 +133,7 @@ pods:
     image:
       repository: ghcr.io/dfpc-coe/cloudtak-retention
       # renovate: datasource=docker depName=ghcr.io/dfpc-coe/cloudtak-retention versioning=loose
-      tag: v13.128.0@sha256:3fafd7b06cf53d9a6b085258b764222fc21dbc5423f6aae147a37f2bc0746fb8
+      tag: v14.14.0@sha256:46b48dd494ac5aa8411de2381aa58df5d46535de9b6d024ac97d982c57993c50
       pullPolicy: IfNotPresent
     securityContext:
       runAsUser: 1000
