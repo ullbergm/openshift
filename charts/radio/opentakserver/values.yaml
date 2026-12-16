@@ -118,7 +118,7 @@ pods:
     image:
       repository: rabbitmq
       # renovate: datasource=docker depName=rabbitmq versioning=docker
-      tag: 4.4-alpine@sha256:80b4eb70495d93441419d6325ec41ec4e2e66cda02cf162f640f20f354f41978
+      tag: 4.4-alpine@sha256:c9e9626653068d6ea9f6fe467f1cf16835b5b3f65cc775f8935c427305ce583e
       pullPolicy: IfNotPresent
     size: 5Gi
     securityContext:
