@@ -79,7 +79,7 @@ pods:
     image:
       repository: docker.io/clickhouse/clickhouse-server
       # renovate: datasource=docker depName=docker.io/clickhouse/clickhouse-server versioning=semver
-      tag: 26.11@sha256:ed6637bcf984284c9f19dd9ca90e4414934eac7fa7ff0549f324603bcb2d1e19
+      tag: 26.11@sha256:4f474ff215a7c996cc6d780ec13d371fac5ebbd72a3109c20a355256cb685699
       pullPolicy: IfNotPresent
     database: default
     # Defined in the users.d file; the password comes from the external secret.
