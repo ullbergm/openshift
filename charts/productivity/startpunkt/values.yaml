@@ -4,12 +4,6 @@ cluster:
   admin_email: admin@example.com
   timezone: America/New_York
 
-# An exact host maps to an existing gateway Service in this namespace.
-# The gateway authenticates both routes before forwarding to the original
-# web and api Services. Leave other clusters on their upstream Services.
-gatewayByHost:
-  apps.openshift.ullberg.family: startpunkt-mobile
-
 # Tag the links to the cluster's own consoles as admin.
 tagLinks: true
 

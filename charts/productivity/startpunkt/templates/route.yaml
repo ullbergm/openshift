@@ -1,9 +1,8 @@
 {{- /*
-Route both the dashboard and the API through the same identity check when
-a companion gateway is installed. Other clusters keep the split backends.
+Two Routes on the address of the start page: /api goes to the api
+Deployment, everything else to the web Deployment. The upstream chart's
+Routes stay off so that the host follows the cluster's naming scheme.
 */}}
-{{- $host := printf "apps.%s.%s" .Values.cluster.name .Values.cluster.top_level_domain }}
-{{- $gateway := get .Values.gatewayByHost $host }}
 {{- range $part := list "web" "api" }}
 ---
 kind: Route
@@ -11,17 +10,13 @@ apiVersion: route.openshift.io/v1
 metadata:
   annotations:
     route.openshift.io/termination: "edge"
-    {{- if $gateway }}
-    # The gateway uses only the router-observed client address for LAN access.
-    haproxy.router.openshift.io/set-forwarded-headers: replace
-    {{- end }}
   name: {{ $.Release.Name }}{{ if eq $part "api" }}-api{{ end }}
 spec:
-  host: {{ $host | quote }}
+  host: "apps.{{ $.Values.cluster.name }}.{{ $.Values.cluster.top_level_domain }}"
   path: {{ if eq $part "api" }}/api{{ else }}/{{ end }}
   to:
     kind: Service
-    name: {{ $gateway | default (printf "%s-%s" $.Release.Name $part) }}
+    name: {{ $.Release.Name }}-{{ $part }}
     weight: 100
   port:
     targetPort: http
