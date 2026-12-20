@@ -11,6 +11,10 @@ apiVersion: route.openshift.io/v1
 metadata:
   annotations:
     route.openshift.io/termination: "edge"
+    {{- if $gateway }}
+    # The gateway uses only the router-observed client address for LAN access.
+    haproxy.router.openshift.io/set-forwarded-headers: replace
+    {{- end }}
   name: {{ $.Release.Name }}{{ if eq $part "api" }}-api{{ end }}
 spec:
   host: {{ $host | quote }}
