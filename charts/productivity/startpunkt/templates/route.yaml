@@ -1,8 +1,9 @@
 {{- /*
-Two Routes on the address of the start page: /api goes to the api
-Deployment, everything else to the web Deployment. The upstream chart's
-Routes stay off so that the host follows the cluster's naming scheme.
+Route both the dashboard and the API through the same identity check when
+a companion gateway is installed. Other clusters keep the split backends.
 */}}
+{{- $host := printf "apps.%s.%s" .Values.cluster.name .Values.cluster.top_level_domain }}
+{{- $gateway := get .Values.gatewayByHost $host }}
 {{- range $part := list "web" "api" }}
 ---
 kind: Route
@@ -12,11 +13,11 @@ metadata:
     route.openshift.io/termination: "edge"
   name: {{ $.Release.Name }}{{ if eq $part "api" }}-api{{ end }}
 spec:
-  host: "apps.{{ $.Values.cluster.name }}.{{ $.Values.cluster.top_level_domain }}"
+  host: {{ $host | quote }}
   path: {{ if eq $part "api" }}/api{{ else }}/{{ end }}
   to:
     kind: Service
-    name: {{ $.Release.Name }}-{{ $part }}
+    name: {{ $gateway | default (printf "%s-%s" $.Release.Name $part) }}
     weight: 100
   port:
     targetPort: http
