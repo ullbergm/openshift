@@ -22,7 +22,7 @@ pods:
     image:
       repository: ghcr.io/dfpc-coe/cloudtak-api
       # renovate: datasource=docker depName=ghcr.io/dfpc-coe/cloudtak-api versioning=loose
-      tag: v13.128.0@sha256:756df36b968b80b7fec7c287c371afae2854ecc44a8e2af667d0d8f12d8c9ef8
+      tag: v14.22.0@sha256:8fa8c2cf72c4c2692ad2ab4f2ec7328a0cb2b3b99ba96d17a14e8a1b967f1819
       pullPolicy: IfNotPresent
     securityContext:
       runAsUser: 1000
